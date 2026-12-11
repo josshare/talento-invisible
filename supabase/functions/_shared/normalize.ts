@@ -24,7 +24,7 @@ const httpsUrl = (value: unknown): string | null => {
   return candidate && candidate.startsWith('https://') ? candidate : null;
 };
 
-// Turns one record from the OCC Apify Actor into a row for the vacancies table.
+// Turns one raw OCC Mundial job record from the research snapshot into a row.
 export function normalizeOccJob(raw: Record<string, unknown>, scanId: string): VacancyRow {
   const title = text(raw.title) ?? 'Vacante sin título';
   const description = text(raw.description, 4000) ?? '';
