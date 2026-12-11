@@ -1,0 +1,46 @@
+[
+  {
+    "id": "21295651",
+    "url": "https://www.occ.com.mx/empleo/oferta/21295651-coordinador-de-operaciones",
+    "title": "Coordinador de Operaciones",
+    "company": "Logística Express SA de CV",
+    "salaryMin": 18000,
+    "salaryMax": 22000,
+    "workModality": "Presencial",
+    "location": "Miguel Hidalgo, Ciudad de México",
+    "description": "Coordinar rutas de entrega y envíos. Control de inventario y almacén. Manejo de Excel intermedio. Atención a clientes y proveedores."
+  },
+  {
+    "id": "21300012",
+    "url": "https://www.occ.com.mx/empleo/oferta/21300012-supervisor-de-operaciones",
+    "title": "Supervisor de Operaciones",
+    "company": "Retail Norte",
+    "salaryMin": null,
+    "salaryMax": null,
+    "workModality": "Híbrido",
+    "location": "Azcapotzalco, Ciudad de México",
+    "description": "Liderar un equipo de 10 personas. Reportes en Excel y análisis de datos de ventas. Control de existencias."
+  },
+  {
+    "id": "21300456",
+    "url": "https://www.occ.com.mx/empleo/oferta/21300456-analista-de-logistica",
+    "title": "Analista de Logística",
+    "company": null,
+    "salaryMin": 15000,
+    "salaryMax": 17000,
+    "workModality": null,
+    "location": null,
+    "description": "Seguimiento de envíos, negociación con proveedores, compras y facturación. Indicadores KPI."
+  },
+  {
+    "id": "21300789",
+    "url": "https://www.occ.com.mx/empleo/oferta/21300789-coordinador-de-almacen",
+    "title": "Coordinador de Almacén",
+    "company": "Distribuidora Centro",
+    "salaryMin": 16000,
+    "salaryMax": 19000,
+    "workModality": "Presencial",
+    "location": "Iztapalapa, Ciudad de México",
+    "description": null
+  }
+]
