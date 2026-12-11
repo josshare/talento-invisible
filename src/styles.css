@@ -8,6 +8,8 @@
   --display: 'Bricolage Grotesque', system-ui, sans-serif;
   --body: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   color-scheme: dark;
 }
 
@@ -32,6 +34,15 @@ main {
 }
 
 :focus-visible { outline: 3px solid var(--cempasuchil); outline-offset: 3px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* Masthead */
 .masthead h1 {
@@ -69,7 +80,9 @@ textarea, input {
   border-radius: 10px;
   padding: 0.7rem 0.85rem;
   resize: vertical;
+  transition: border-color 160ms ease;
 }
+textarea:focus, input:focus { border-color: var(--cempasuchil); outline: none; }
 button {
   font: 800 1.05rem/1 var(--display);
   color: var(--noche);
@@ -79,7 +92,9 @@ button {
   padding: 1rem 1.4rem;
   cursor: pointer;
   white-space: nowrap;
+  transition: transform 160ms var(--ease-out), opacity 160ms ease;
 }
+button:active:not(:disabled) { transform: scale(0.97); }
 button:disabled { opacity: 0.6; cursor: progress; }
 button.link {
   background: none;
@@ -88,7 +103,13 @@ button.link {
   text-decoration: underline;
   font: inherit;
 }
-.alert { margin: 0; padding: 0.8rem 1rem; border-left: 4px solid var(--rosa); background: #3a1230; }
+.alert {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid var(--rosa);
+  background: #3a1230;
+  animation: rise 240ms var(--ease-out) both;
+}
 
 /* Scene */
 .scene {
@@ -104,104 +125,236 @@ button.link {
   letter-spacing: 0.1em;
   color: var(--lila);
 }
+.column-title .count { color: var(--cempasuchil); }
 .hint, .muted { color: var(--lila); }
 
+/* The student */
 .you { text-align: center; }
-.silhouette { width: 7rem; fill: var(--ciruela); stroke: var(--cempasuchil); stroke-width: 2; }
+.silhouette {
+  width: 7rem;
+  fill: var(--ciruela);
+  stroke: var(--cempasuchil);
+  stroke-width: 2;
+  transition: transform 600ms var(--ease-out);
+}
+.is-landed .silhouette { transform: translateY(-4px); }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: center; }
 .chip {
+  position: relative;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
   background: var(--cempasuchil);
   color: var(--noche);
   font-weight: 700;
   font-size: 0.95rem;
-  animation: rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--i) * 60ms);
+  animation: rise 320ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 45ms);
+  transition: opacity 300ms ease, transform 300ms var(--ease-out);
 }
+/* A ring lights up the moment a real vacancy asks for this skill. */
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid var(--cempasuchil);
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 260ms ease, transform 360ms var(--ease-out);
+}
+.chip-confirmed::after { opacity: 1; transform: scale(1); }
+.chip-unasked { opacity: 0.45; transform: scale(0.96); }
 
-/* The bridge: each plank is as wide as the share of vacancies asking for that skill. */
-.span { display: grid; gap: 1.25rem; padding-top: 2.5rem; }
+/* The span */
+.span { display: grid; gap: 0.6rem; padding-top: 2rem; }
 .verdict {
   margin: 0;
   font: 800 clamp(1.6rem, 3.6vw, 2.8rem)/1.05 var(--display);
   letter-spacing: -0.02em;
 }
-.verdict strong { color: var(--cempasuchil); font-size: 1.35em; }
-.deck {
-  display: flex;
-  gap: 6px;
-  height: 4.5rem;
-  padding: 0 0 14px;
-  border-bottom: 5px solid var(--papel);
-  position: relative;
+.verdict strong {
+  display: inline-block;
+  color: var(--cempasuchil);
+  font-size: 1.35em;
+  font-variant-numeric: tabular-nums;
+  transform-origin: left 70%;
 }
-.deck::before, .deck::after {
+.is-landed .verdict strong { animation: settle 520ms var(--ease-out); }
+.progress { margin: 0; font: 500 0.85rem var(--mono); color: var(--lila); }
+
+.bridge { position: relative; margin-top: 2.6rem; }
+
+/* translateX(%) on a full-width layer maps the coverage straight onto the deck. */
+.walker {
+  position: absolute;
+  inset: -2.4rem 0 auto 0;
+  pointer-events: none;
+}
+.walker-tag {
+  position: absolute;
+  left: 0;
+  translate: -50% 0;
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  background: var(--papel);
+  color: var(--noche);
+  font: 800 0.85rem var(--display);
+}
+.walker-tag::after {
   content: '';
   position: absolute;
-  bottom: -5px;
-  width: 10px;
-  height: 3.5rem;
-  background: var(--papel);
-  transform: translateY(100%);
+  left: 50%;
+  bottom: -6px;
+  translate: -50% 0;
+  border: 6px solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--papel);
 }
-.deck::before { left: 8%; }
-.deck::after { right: 8%; }
-.deck-empty { align-items: center; justify-content: center; border-bottom-style: dashed; border-bottom-color: var(--lila); }
-.plank {
-  min-width: 12px;
+
+.deck {
+  display: flex;
+  gap: 5px;
+  height: 4.5rem;
+  padding-bottom: 12px;
+  border-bottom: 5px solid var(--papel);
+}
+.slot {
+  position: relative;
+  min-width: 10px;
   border-radius: 6px;
-  animation: lay 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--i) * 90ms);
-  transform-origin: bottom;
+  outline: 1px dashed rgb(166 143 194 / 0.35);
+  outline-offset: -1px;
+  overflow: hidden;
+  animation: fade 300ms ease both;
 }
-.plank-owned { background: var(--cempasuchil); }
-.plank-gap {
-  background: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(255 46 136 / 0.25) 8px 12px);
-  border: 2px dashed var(--rosa);
+.fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transition: transform 380ms var(--ease-out);
+}
+.slot-owned .fill { background: var(--cempasuchil); }
+.slot-gap .fill {
+  background: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(255 46 136 / 0.3) 8px 12px);
+  box-shadow: inset 0 0 0 2px var(--rosa);
+  border-radius: 6px;
+}
+/* One glint runs across the finished gold span. */
+.slot-owned::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+  transform: translateX(-110%);
+}
+.is-landed .slot-owned::after { animation: glint 900ms var(--ease-in-out) 120ms; }
+
+.pylons { position: relative; height: 3.5rem; }
+.pylons::before, .pylons::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 100%;
+  background: var(--papel);
+}
+.pylons::before { left: 8%; }
+.pylons::after { right: 8%; }
+
+.deck-empty {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 4.5rem;
+  margin-top: 2.6rem;
+  border-bottom: 5px dashed var(--lila);
+  overflow: hidden;
+}
+.is-scanning::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -5px 0;
+  height: 5px;
+  background: linear-gradient(90deg, transparent, var(--cempasuchil), transparent);
+  transform: translateX(-100%);
+  animation: sweep 1.1s linear infinite;
 }
 .pulse { font: 500 0.95rem var(--mono); color: var(--lila); animation: breathe 1.4s ease-in-out infinite; }
 
-.ledger { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+.ledger { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
 .ledger ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
-.ledger li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #3b2252; padding-bottom: 0.3rem; }
-.ledger-title { margin: 0 0 0.6rem; font: 800 1.2rem var(--display); }
+.ledger li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #3b2252;
+  padding-bottom: 0.3rem;
+  animation: rise 300ms var(--ease-out) both;
+  animation-delay: calc(240ms + var(--i) * 45ms);
+}
+.ledger-title { margin: 0 0 0.6rem; font: 800 1.2rem var(--display); animation: fade 300ms ease 200ms both; }
 .ledger-title.owned { color: var(--cempasuchil); }
 .ledger-title.gap { color: var(--rosa); }
 .count { font: 500 0.85rem var(--mono); color: var(--lila); white-space: nowrap; }
 
+/* The market: each vacancy is a brick; the tower grows from the ground up. */
 .tower {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 0.4rem;
-  max-height: 32rem;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  min-height: 2rem;
+  max-height: 26rem;
+  overflow: hidden;
 }
-.job {
-  display: grid;
-  gap: 0.1rem;
-  padding: 0.55rem 0.75rem;
+.brick {
+  flex: none;
+  padding: 0.2rem 0.6rem;
   background: var(--ciruela);
   border-left: 4px solid var(--cempasuchil);
-  border-radius: 6px;
-  animation: drop 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--i) * 70ms);
+  border-radius: 4px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: drop 300ms var(--ease-out) both;
 }
-.job a, .job span { color: var(--papel); font-weight: 700; text-decoration: none; }
-.job a:hover { text-decoration: underline; }
-.job small { color: var(--lila); }
+.brick a, .brick span { color: var(--papel); font-weight: 700; text-decoration: none; }
+.brick a:hover { text-decoration: underline; }
+.reading {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  background: rgb(255 179 26 / 0.08);
+  border: 1px solid rgb(255 179 26 / 0.35);
+  animation: focus-in 220ms var(--ease-out) both;
+}
+.reading span { color: var(--lila); font-size: 0.9rem; }
 
 .credits { color: var(--lila); font: 500 0.8rem var(--mono); }
 
-@keyframes rise { from { opacity: 0; transform: translateY(10px) scale(0.9); } }
-@keyframes lay { from { opacity: 0; transform: scaleY(0.1); } }
-@keyframes drop { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes drop { from { opacity: 0; transform: translateY(-22px) scale(0.98); } }
+@keyframes focus-in { from { opacity: 0; filter: blur(4px); transform: translateY(4px); } }
+@keyframes settle { 40% { transform: scale(1.08); } }
+@keyframes glint { to { transform: translateX(110%); } }
+@keyframes sweep { to { transform: translateX(100%); } }
 @keyframes breathe { 50% { opacity: 0.4; } }
 
+/* Reduced motion keeps the fades that explain state and drops all movement. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; }
+  *, *::before, *::after {
+    animation-name: fade !important;
+    animation-duration: 200ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity, border-color !important;
+  }
+  .is-scanning::after, .slot-owned::after { display: none; }
 }
 
 @media (max-width: 960px) {
