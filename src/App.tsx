@@ -64,10 +64,7 @@ export function App() {
 
       <Bridge studentSkills={studentSkills} vacancies={state.vacancies} status={state.status} />
 
-      <footer className="credits">
-        {state.source === 'cache' && 'OCC tardó en responder: mostramos la búsqueda guardada más reciente. · '}
-        Vacantes de OCC Mundial vía Apify · Datos en Supabase
-      </footer>
+      <footer className="credits">Vacantes reales publicadas en OCC Mundial · Datos en Supabase</footer>
     </main>
   );
 }

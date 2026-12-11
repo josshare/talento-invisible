@@ -93,7 +93,7 @@ export function Bridge({ studentSkills, vacancies, status }: Props) {
           </>
         ) : (
           <div className="deck deck-empty" aria-hidden="true">
-            {status === 'scanning' && <span className="pulse">Buscando vacantes en OCC…</span>}
+            {status === 'scanning' && <span className="pulse">Buscando vacantes de OCC…</span>}
           </div>
         )}
       </div>

@@ -15,21 +15,19 @@ export type ScanState = {
   status: 'idle' | 'scanning' | 'done' | 'error';
   scanId: string | null;
   vacancies: Vacancy[];
-  source: 'occ' | 'cache' | null;
   error: string | null;
 };
 
 export type ScanAction =
   | { type: 'start'; scanId: string | null }
   | { type: 'vacancies'; rows: Vacancy[] }
-  | { type: 'finished'; source: 'occ' | 'cache' }
+  | { type: 'finished' }
   | { type: 'failed'; message: string };
 
 export const initialScanState: ScanState = {
   status: 'idle',
   scanId: null,
   vacancies: [],
-  source: null,
   error: null,
 };
 
@@ -45,7 +43,7 @@ export function scanReducer(state: ScanState, action: ScanAction): ScanState {
       return fresh.length ? { ...state, vacancies: [...state.vacancies, ...fresh] } : state;
     }
     case 'finished':
-      return { ...state, status: 'done', source: action.source };
+      return { ...state, status: 'done' };
     case 'failed':
       return { ...state, status: 'error', error: action.message };
   }

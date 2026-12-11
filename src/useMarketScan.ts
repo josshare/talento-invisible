@@ -17,7 +17,7 @@ async function functionError(error: unknown): Promise<string> {
   } catch {
     // Fall through to the generic message.
   }
-  return 'No pudimos consultar OCC. Intenta de nuevo.';
+  return 'No pudimos buscar vacantes. Intenta de nuevo.';
 }
 
 function subscribe(client: SupabaseClient, scanId: string, onRows: (rows: Vacancy[]) => void) {
@@ -64,7 +64,7 @@ export function useMarketScan(client: SupabaseClient) {
         const addRows = (rows: Vacancy[]) => dispatch({ type: 'vacancies', rows });
         channelRef.current = await subscribe(client, scan.id, addRows);
 
-        const { data, error: invokeError } = await client.functions.invoke('market-scan', {
+        const { error: invokeError } = await client.functions.invoke('market-scan', {
           body: { scan_id: scan.id },
         });
         if (invokeError) throw new Error(await functionError(invokeError));
@@ -72,7 +72,7 @@ export function useMarketScan(client: SupabaseClient) {
         // Safety net in case a Realtime event was missed.
         const { data: rows } = await client.from('vacancies').select('*').eq('scan_id', scan.id);
         addRows((rows ?? []) as Vacancy[]);
-        dispatch({ type: 'finished', source: data?.source === 'cache' ? 'cache' : 'occ' });
+        dispatch({ type: 'finished' });
       } catch (err) {
         dispatch({ type: 'failed', message: err instanceof Error ? err.message : 'Algo falló.' });
       }

@@ -22,6 +22,6 @@ describe('Bridge', () => {
 
   it('shows the searching state before vacancies arrive', () => {
     render(<Bridge studentSkills={[]} vacancies={[]} status="scanning" />);
-    expect(screen.getByText('Buscando vacantes en OCC…')).toBeTruthy();
+    expect(screen.getByText('Buscando vacantes de OCC…')).toBeTruthy();
   });
 });

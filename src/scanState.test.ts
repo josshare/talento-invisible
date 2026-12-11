@@ -32,10 +32,10 @@ describe('scanReducer', () => {
   it('starting a new scan clears the previous one', () => {
     const done = scanReducer(
       scanReducer(scanning, { type: 'vacancies', rows: [vacancy('a')] }),
-      { type: 'finished', source: 'occ' },
+      { type: 'finished' },
     );
     const restarted = scanReducer(done, { type: 'start', scanId: 'scan-2' });
-    expect(restarted).toMatchObject({ status: 'scanning', scanId: 'scan-2', vacancies: [], source: null });
+    expect(restarted).toMatchObject({ status: 'scanning', scanId: 'scan-2', vacancies: [] });
   });
 
   it('records failures', () => {
