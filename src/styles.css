@@ -1,0 +1,217 @@
+:root {
+  --noche: #170a26;
+  --ciruela: #2b1640;
+  --cempasuchil: #ffb31a;
+  --rosa: #ff2e88;
+  --papel: #f6eeff;
+  --lila: #a68fc2;
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(60rem 30rem at 50% 110%, #3a1a55 0%, transparent 70%),
+    var(--noche);
+  color: var(--papel);
+  font: 1.05rem/1.5 var(--body);
+}
+
+main {
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  display: grid;
+  gap: 1.75rem;
+}
+
+:focus-visible { outline: 3px solid var(--cempasuchil); outline-offset: 3px; }
+
+/* Masthead */
+.masthead h1 {
+  margin: 0;
+  font: 800 clamp(2.6rem, 7vw, 5.5rem)/0.9 var(--display);
+  letter-spacing: -0.04em;
+}
+.masthead em {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--cempasuchil);
+}
+.masthead p { margin: 0.75rem 0 0; color: var(--lila); font-size: 1.15rem; max-width: 40rem; }
+
+/* Form */
+.brief {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+.field { display: grid; gap: 0.35rem; }
+.field span {
+  font: 500 0.75rem/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--lila);
+}
+textarea, input {
+  width: 100%;
+  font: inherit;
+  color: var(--papel);
+  background: var(--ciruela);
+  border: 1px solid #4a2d66;
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  resize: vertical;
+}
+button {
+  font: 800 1.05rem/1 var(--display);
+  color: var(--noche);
+  background: var(--cempasuchil);
+  border: 0;
+  border-radius: 10px;
+  padding: 1rem 1.4rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:disabled { opacity: 0.6; cursor: progress; }
+button.link {
+  background: none;
+  color: var(--cempasuchil);
+  padding: 0;
+  text-decoration: underline;
+  font: inherit;
+}
+.alert { margin: 0; padding: 0.8rem 1rem; border-left: 4px solid var(--rosa); background: #3a1230; }
+
+/* Scene */
+.scene {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) 2.4fr minmax(14rem, 1.1fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: start;
+}
+.column-title {
+  margin: 0 0 0.75rem;
+  font: 500 0.8rem/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--lila);
+}
+.hint, .muted { color: var(--lila); }
+
+.you { text-align: center; }
+.silhouette { width: 7rem; fill: var(--ciruela); stroke: var(--cempasuchil); stroke-width: 2; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: center; }
+.chip {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: var(--cempasuchil);
+  color: var(--noche);
+  font-weight: 700;
+  font-size: 0.95rem;
+  animation: rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+
+/* The bridge: each plank is as wide as the share of vacancies asking for that skill. */
+.span { display: grid; gap: 1.25rem; padding-top: 2.5rem; }
+.verdict {
+  margin: 0;
+  font: 800 clamp(1.6rem, 3.6vw, 2.8rem)/1.05 var(--display);
+  letter-spacing: -0.02em;
+}
+.verdict strong { color: var(--cempasuchil); font-size: 1.35em; }
+.deck {
+  display: flex;
+  gap: 6px;
+  height: 4.5rem;
+  padding: 0 0 14px;
+  border-bottom: 5px solid var(--papel);
+  position: relative;
+}
+.deck::before, .deck::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  width: 10px;
+  height: 3.5rem;
+  background: var(--papel);
+  transform: translateY(100%);
+}
+.deck::before { left: 8%; }
+.deck::after { right: 8%; }
+.deck-empty { align-items: center; justify-content: center; border-bottom-style: dashed; border-bottom-color: var(--lila); }
+.plank {
+  min-width: 12px;
+  border-radius: 6px;
+  animation: lay 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 90ms);
+  transform-origin: bottom;
+}
+.plank-owned { background: var(--cempasuchil); }
+.plank-gap {
+  background: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(255 46 136 / 0.25) 8px 12px);
+  border: 2px dashed var(--rosa);
+}
+.pulse { font: 500 0.95rem var(--mono); color: var(--lila); animation: breathe 1.4s ease-in-out infinite; }
+
+.ledger { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+.ledger ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.ledger li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #3b2252; padding-bottom: 0.3rem; }
+.ledger-title { margin: 0 0 0.6rem; font: 800 1.2rem var(--display); }
+.ledger-title.owned { color: var(--cempasuchil); }
+.ledger-title.gap { color: var(--rosa); }
+.count { font: 500 0.85rem var(--mono); color: var(--lila); white-space: nowrap; }
+
+.tower {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+  max-height: 32rem;
+  overflow-y: auto;
+}
+.job {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--ciruela);
+  border-left: 4px solid var(--cempasuchil);
+  border-radius: 6px;
+  animation: drop 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+.job a, .job span { color: var(--papel); font-weight: 700; text-decoration: none; }
+.job a:hover { text-decoration: underline; }
+.job small { color: var(--lila); }
+
+.credits { color: var(--lila); font: 500 0.8rem var(--mono); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px) scale(0.9); } }
+@keyframes lay { from { opacity: 0; transform: scaleY(0.1); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes breathe { 50% { opacity: 0.4; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
+
+@media (max-width: 960px) {
+  .brief { grid-template-columns: 1fr 1fr; }
+  .field-story { grid-column: 1 / -1; }
+  .brief button { grid-column: 1 / -1; }
+  .scene { grid-template-columns: 1fr; }
+  .span { padding-top: 0; }
+}
+
+@media (max-width: 520px) {
+  .brief, .ledger { grid-template-columns: 1fr; }
+}
