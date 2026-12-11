@@ -8,13 +8,13 @@ Muchos estudiantes en línea ya trabajan: atienden el negocio familiar, venden p
 
 1. Escribes lo que haces hoy, el puesto que quieres y tu ciudad.
 2. La app detecta tus habilidades con un diccionario en español.
-3. La Edge Function `market-scan` elige hasta 20 vacantes reales de OCC Mundial para ese puesto. Salen de `market_vacancies`, una muestra que recopilamos durante la investigación de mercado.
-4. Las vacantes llegan en vivo por Supabase Realtime.
+3. La Edge Function `market-scan` guarda la búsqueda y devuelve hasta 20 vacantes reales de OCC Mundial para ese puesto. Salen de `market_vacancies`, una muestra de 60 vacantes de Ciudad de México que recopilamos durante la investigación de mercado.
+4. Las vacantes caen una por una en la torre y el puente crece con cada una.
 5. Se construye un puente: cada tablón mide cuántas vacantes piden esa habilidad. Los tablones dorados ya los tienes. Los rosas son lo que te falta.
 
 ## Stack
 
-- **Supabase (free tier):** Postgres con RLS, Anonymous Auth, Realtime y Edge Functions.
+- **Supabase (free tier):** Postgres con RLS y Edge Functions.
 - **Frontend:** Vite, React y TypeScript, desplegado en Cloudflare Pages.
 - **Pruebas:** Vitest y Testing Library.
 
